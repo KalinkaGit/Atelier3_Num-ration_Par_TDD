@@ -29,3 +29,11 @@ from numeration import epeler
 )
 def test_epeler_de_0_a_16(nombre, attendu):
     assert epeler(nombre) == attendu
+
+
+@pytest.mark.parametrize(
+    ("nombre", "attendu"),
+    [(17, "dix-sept"), (18, "dix-huit"), (19, "dix-neuf")],
+)
+def test_epeler_de_17_a_19(nombre, attendu):
+    assert epeler(nombre) == attendu
