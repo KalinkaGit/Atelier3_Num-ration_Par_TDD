@@ -37,3 +37,11 @@ def test_epeler_de_0_a_16(nombre, attendu):
 )
 def test_epeler_de_17_a_19(nombre, attendu):
     assert epeler(nombre) == attendu
+
+
+@pytest.mark.parametrize(
+    ("nombre", "attendu"),
+    [(20, "vingt"), (22, "vingt-deux"), (25, "vingt-cinq"), (29, "vingt-neuf")],
+)
+def test_epeler_les_vingtaines(nombre, attendu):
+    assert epeler(nombre) == attendu
