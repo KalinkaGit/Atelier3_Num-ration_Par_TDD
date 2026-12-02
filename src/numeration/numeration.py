@@ -24,4 +24,6 @@ NOMBRES_SIMPLES = (
 
 def epeler(nombre: int) -> str:
     """Retourne l'écriture en toutes lettres de ``nombre``."""
+    if nombre >= 17:
+        return "dix-" + NOMBRES_SIMPLES[nombre - 10]
     return NOMBRES_SIMPLES[nombre]
