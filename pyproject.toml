@@ -1,0 +1,37 @@
+[project]
+name = "numeration"
+version = "0.1.0"
+description = "Numération en français (nombres en lettres) développée en TDD - Atelier 3"
+readme = "README.md"
+authors = [
+    { name = "Axel Jacquet" },
+    { name = "Rémi Grimault" },
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "pre-commit>=4.0",
+    "ruff>=0.8",
+]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "PT"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
