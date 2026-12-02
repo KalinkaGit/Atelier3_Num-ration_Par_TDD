@@ -22,8 +22,13 @@ NOMBRES_SIMPLES = (
 )
 
 
+def _composer(*mots: str) -> str:
+    """Relie les mots d'un nombre composé par des traits d'union."""
+    return "-".join(mots)
+
+
 def epeler(nombre: int) -> str:
     """Retourne l'écriture en toutes lettres de ``nombre``."""
-    if nombre >= 17:
-        return "dix-" + NOMBRES_SIMPLES[nombre - 10]
-    return NOMBRES_SIMPLES[nombre]
+    if nombre < len(NOMBRES_SIMPLES):
+        return NOMBRES_SIMPLES[nombre]
+    return _composer(NOMBRES_SIMPLES[10], NOMBRES_SIMPLES[nombre % 10])
