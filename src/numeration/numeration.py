@@ -41,12 +41,8 @@ def _composer(*mots: str) -> str:
     return "-".join(mots)
 
 
-def epeler(nombre: int) -> str:
-    """Retourne l'écriture en toutes lettres de ``nombre``."""
-    if nombre >= 100:
-        if nombre == 100:
-            return "cent"
-        return "cent " + epeler(nombre - 100)
+def _moins_de_cent(nombre: int) -> str:
+    """Épelle un nombre de 1 à 99."""
     if nombre < len(NOMBRES_SIMPLES):
         return NOMBRES_SIMPLES[nombre]
     dizaine, unite = divmod(nombre, 10)
@@ -56,3 +52,21 @@ def epeler(nombre: int) -> str:
     if unite:
         mots.append(NOMBRES_SIMPLES[unite])
     return _composer(*mots)
+
+
+def _moins_de_mille(nombre: int) -> str:
+    """Épelle un nombre de 1 à 999 : la centaine puis le reste, séparés d'espaces."""
+    centaine, reste = divmod(nombre, 100)
+    mots = []
+    if centaine:
+        mots.append("cent")
+    if reste:
+        mots.append(_moins_de_cent(reste))
+    return " ".join(mots)
+
+
+def epeler(nombre: int) -> str:
+    """Retourne l'écriture en toutes lettres de ``nombre``."""
+    if nombre == 0:
+        return NOMBRES_SIMPLES[0]
+    return _moins_de_mille(nombre)
