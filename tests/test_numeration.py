@@ -62,3 +62,20 @@ DIZAINES = [
 @pytest.mark.parametrize(("nombre", "attendu"), DIZAINES)
 def test_epeler_les_dizaines(nombre, attendu):
     assert epeler(nombre) == attendu
+
+
+# Étape 2 - Centaines
+CENTAINES = [
+    (100, "cent"),
+    (101, "cent un"),
+    (110, "cent dix"),
+    (117, "cent dix-sept"),
+    (121, "cent vingt-et-un"),
+    (180, "cent huitante"),
+    (199, "cent nonante-neuf"),
+]
+
+
+@pytest.mark.parametrize(("nombre", "attendu"), CENTAINES)
+def test_epeler_les_centaines(nombre, attendu):
+    assert epeler(nombre) == attendu
