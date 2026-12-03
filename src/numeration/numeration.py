@@ -22,7 +22,18 @@ NOMBRES_SIMPLES = (
 )
 
 # Mots des dizaines, indexés par le chiffre des dizaines.
-DIZAINES = ("", "dix", "vingt")
+DIZAINES = (
+    "",
+    "dix",
+    "vingt",
+    "trente",
+    "quarante",
+    "cinquante",
+    "soixante",
+    "septante",
+    "huitante",
+    "nonante",
+)
 
 
 def _composer(*mots: str) -> str:
