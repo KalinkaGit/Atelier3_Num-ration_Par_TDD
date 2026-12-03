@@ -79,6 +79,10 @@ CENTAINES = [
     (517, "cinq cent dix-sept"),
     (870, "huit cent septante"),
     (999, "neuf cent nonante-neuf"),
+    # centaines piles : "cents" au pluriel
+    (200, "deux cents"),
+    (300, "trois cents"),
+    (900, "neuf cents"),
 ]
 
 
