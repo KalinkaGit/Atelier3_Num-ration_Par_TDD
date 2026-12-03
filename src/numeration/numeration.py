@@ -54,20 +54,19 @@ def _moins_de_cent(nombre: int) -> str:
     return _composer(*mots)
 
 
-def _multiple(multiplicateur: str | None, mot: str) -> list[str]:
-    """Mots d'un multiple de ``mot`` ; le multiplicateur « un » ne s'écrit pas."""
-    return [mot] if multiplicateur is None else [multiplicateur, mot]
+def _centaines(centaine: int, pile: bool) -> list[str]:
+    """Mots de la centaine : « cent » ne prend un « s » que multiplié et pile."""
+    if centaine == 0:
+        return []
+    if centaine == 1:
+        return ["cent"]
+    return [NOMBRES_SIMPLES[centaine], "cents" if pile else "cent"]
 
 
 def _moins_de_mille(nombre: int) -> str:
     """Épelle un nombre de 1 à 999 : la centaine puis le reste, séparés d'espaces."""
     centaine, reste = divmod(nombre, 100)
-    mots = []
-    if centaine:
-        multiplicateur = NOMBRES_SIMPLES[centaine] if centaine > 1 else None
-        mots += _multiple(multiplicateur, "cent")
-        if centaine > 1 and not reste:
-            mots[-1] = "cents"
+    mots = _centaines(centaine, pile=not reste)
     if reste:
         mots.append(_moins_de_cent(reste))
     return " ".join(mots)
