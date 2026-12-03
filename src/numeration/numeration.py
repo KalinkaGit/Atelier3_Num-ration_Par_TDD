@@ -58,6 +58,8 @@ def _moins_de_mille(nombre: int) -> str:
     """Épelle un nombre de 1 à 999 : la centaine puis le reste, séparés d'espaces."""
     centaine, reste = divmod(nombre, 100)
     mots = []
+    if centaine > 1:
+        mots.append(NOMBRES_SIMPLES[centaine])
     if centaine:
         mots.append("cent")
     if reste:
