@@ -43,6 +43,10 @@ def _composer(*mots: str) -> str:
 
 def epeler(nombre: int) -> str:
     """Retourne l'écriture en toutes lettres de ``nombre``."""
+    if nombre >= 100:
+        if nombre == 100:
+            return "cent"
+        return "cent " + epeler(nombre - 100)
     if nombre < len(NOMBRES_SIMPLES):
         return NOMBRES_SIMPLES[nombre]
     dizaine, unite = divmod(nombre, 10)
