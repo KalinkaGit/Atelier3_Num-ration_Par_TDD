@@ -48,4 +48,6 @@ def epeler(nombre: int) -> str:
     dizaine, unite = divmod(nombre, 10)
     if unite == 0:
         return DIZAINES[dizaine]
+    if unite == 1:
+        return _composer(DIZAINES[dizaine], "et", "un")
     return _composer(DIZAINES[dizaine], NOMBRES_SIMPLES[unite])
