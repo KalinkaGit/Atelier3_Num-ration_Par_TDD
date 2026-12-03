@@ -47,26 +47,18 @@ DIZAINES = [
     (88, "huitante-huit"),
     (90, "nonante"),
     (99, "nonante-neuf"),
+    # liaison "-et-un"
+    (21, "vingt-et-un"),
+    (31, "trente-et-un"),
+    (41, "quarante-et-un"),
+    (51, "cinquante-et-un"),
+    (61, "soixante-et-un"),
+    (71, "septante-et-un"),
+    (81, "huitante-et-un"),
+    (91, "nonante-et-un"),
 ]
 
 
 @pytest.mark.parametrize(("nombre", "attendu"), DIZAINES)
 def test_epeler_les_dizaines(nombre, attendu):
-    assert epeler(nombre) == attendu
-
-
-@pytest.mark.parametrize(
-    ("nombre", "attendu"),
-    [
-        (21, "vingt-et-un"),
-        (31, "trente-et-un"),
-        (41, "quarante-et-un"),
-        (51, "cinquante-et-un"),
-        (61, "soixante-et-un"),
-        (71, "septante-et-un"),
-        (81, "huitante-et-un"),
-        (91, "nonante-et-un"),
-    ],
-)
-def test_epeler_les_dizaines_et_un(nombre, attendu):
     assert epeler(nombre) == attendu

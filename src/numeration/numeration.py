@@ -46,8 +46,9 @@ def epeler(nombre: int) -> str:
     if nombre < len(NOMBRES_SIMPLES):
         return NOMBRES_SIMPLES[nombre]
     dizaine, unite = divmod(nombre, 10)
-    if unite == 0:
-        return DIZAINES[dizaine]
+    mots = [DIZAINES[dizaine]]
     if unite == 1:
-        return _composer(DIZAINES[dizaine], "et", "un")
-    return _composer(DIZAINES[dizaine], NOMBRES_SIMPLES[unite])
+        mots.append("et")
+    if unite:
+        mots.append(NOMBRES_SIMPLES[unite])
+    return _composer(*mots)
