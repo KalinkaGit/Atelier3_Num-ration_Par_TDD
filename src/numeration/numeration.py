@@ -66,6 +66,8 @@ def _moins_de_mille(nombre: int) -> str:
     if centaine:
         multiplicateur = NOMBRES_SIMPLES[centaine] if centaine > 1 else None
         mots += _multiple(multiplicateur, "cent")
+        if centaine > 1 and not reste:
+            mots[-1] = "cents"
     if reste:
         mots.append(_moins_de_cent(reste))
     return " ".join(mots)
