@@ -31,4 +31,8 @@ def epeler(nombre: int) -> str:
     """Retourne l'écriture en toutes lettres de ``nombre``."""
     if nombre < len(NOMBRES_SIMPLES):
         return NOMBRES_SIMPLES[nombre]
+    if nombre == 20:
+        return "vingt"
+    if nombre > 20:
+        return _composer("vingt", NOMBRES_SIMPLES[nombre % 10])
     return _composer(NOMBRES_SIMPLES[10], NOMBRES_SIMPLES[nombre % 10])
