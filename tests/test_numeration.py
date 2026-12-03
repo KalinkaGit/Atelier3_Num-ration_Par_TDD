@@ -45,3 +45,26 @@ def test_epeler_de_17_a_19(nombre, attendu):
 )
 def test_epeler_les_vingtaines(nombre, attendu):
     assert epeler(nombre) == attendu
+
+
+@pytest.mark.parametrize(
+    ("nombre", "attendu"),
+    [
+        (30, "trente"),
+        (34, "trente-quatre"),
+        (40, "quarante"),
+        (47, "quarante-sept"),
+        (50, "cinquante"),
+        (52, "cinquante-deux"),
+        (60, "soixante"),
+        (66, "soixante-six"),
+        (70, "septante"),
+        (77, "septante-sept"),
+        (80, "huitante"),
+        (88, "huitante-huit"),
+        (90, "nonante"),
+        (99, "nonante-neuf"),
+    ],
+)
+def test_epeler_les_autres_dizaines_en_suisse(nombre, attendu):
+    assert epeler(nombre) == attendu
