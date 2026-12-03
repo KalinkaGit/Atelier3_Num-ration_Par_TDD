@@ -21,6 +21,9 @@ NOMBRES_SIMPLES = (
     "seize",
 )
 
+# Mots des dizaines, indexés par le chiffre des dizaines.
+DIZAINES = ("", "dix", "vingt")
+
 
 def _composer(*mots: str) -> str:
     """Relie les mots d'un nombre composé par des traits d'union."""
@@ -31,8 +34,7 @@ def epeler(nombre: int) -> str:
     """Retourne l'écriture en toutes lettres de ``nombre``."""
     if nombre < len(NOMBRES_SIMPLES):
         return NOMBRES_SIMPLES[nombre]
-    if nombre == 20:
-        return "vingt"
-    if nombre > 20:
-        return _composer("vingt", NOMBRES_SIMPLES[nombre % 10])
-    return _composer(NOMBRES_SIMPLES[10], NOMBRES_SIMPLES[nombre % 10])
+    dizaine, unite = divmod(nombre, 10)
+    if unite == 0:
+        return DIZAINES[dizaine]
+    return _composer(DIZAINES[dizaine], NOMBRES_SIMPLES[unite])
