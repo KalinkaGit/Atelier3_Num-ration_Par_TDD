@@ -73,6 +73,12 @@ CENTAINES = [
     (121, "cent vingt-et-un"),
     (180, "cent huitante"),
     (199, "cent nonante-neuf"),
+    # autres centaines, non piles : "cent" invariable
+    (201, "deux cent un"),
+    (321, "trois cent vingt-et-un"),
+    (517, "cinq cent dix-sept"),
+    (870, "huit cent septante"),
+    (999, "neuf cent nonante-neuf"),
 ]
 
 
