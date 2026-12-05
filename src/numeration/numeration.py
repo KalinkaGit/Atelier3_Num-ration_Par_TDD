@@ -76,4 +76,8 @@ def epeler(nombre: int) -> str:
     """Retourne l'écriture en toutes lettres de ``nombre``."""
     if nombre == 0:
         return NOMBRES_SIMPLES[0]
+    if nombre >= 1000:
+        if nombre == 1000:
+            return "mille"
+        return "mille " + _moins_de_mille(nombre - 1000)
     return _moins_de_mille(nombre)
