@@ -89,3 +89,19 @@ CENTAINES = [
 @pytest.mark.parametrize(("nombre", "attendu"), CENTAINES)
 def test_epeler_les_centaines(nombre, attendu):
     assert epeler(nombre) == attendu
+
+
+# Étape 3 - Milliers
+MILLIERS = [
+    (1000, "mille"),
+    (1001, "mille un"),
+    (1021, "mille vingt-et-un"),
+    (1100, "mille cent"),
+    (1200, "mille deux cents"),
+    (1999, "mille neuf cent nonante-neuf"),
+]
+
+
+@pytest.mark.parametrize(("nombre", "attendu"), MILLIERS)
+def test_epeler_les_milliers(nombre, attendu):
+    assert epeler(nombre) == attendu
