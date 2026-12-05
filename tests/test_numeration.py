@@ -99,6 +99,12 @@ MILLIERS = [
     (1100, "mille cent"),
     (1200, "mille deux cents"),
     (1999, "mille neuf cent nonante-neuf"),
+    # 2000 à 9999 : "mille" est invariable
+    (2000, "deux mille"),
+    (3001, "trois mille un"),
+    (5300, "cinq mille trois cents"),
+    (7071, "sept mille septante-et-un"),
+    (9999, "neuf mille neuf cent nonante-neuf"),
 ]
 
 
