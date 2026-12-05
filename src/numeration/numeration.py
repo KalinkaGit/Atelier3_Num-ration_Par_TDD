@@ -72,16 +72,21 @@ def _moins_de_mille(nombre: int) -> str:
     return " ".join(mots)
 
 
+def _milliers(millier: int) -> list[str]:
+    """Mots du millier : « mille » est invariable et « un mille » ne se dit pas."""
+    if millier == 0:
+        return []
+    if millier == 1:
+        return ["mille"]
+    return [NOMBRES_SIMPLES[millier], "mille"]
+
+
 def epeler(nombre: int) -> str:
     """Retourne l'écriture en toutes lettres de ``nombre``."""
     if nombre == 0:
         return NOMBRES_SIMPLES[0]
     millier, reste = divmod(nombre, 1000)
-    mots = []
-    if millier > 1:
-        mots.append(NOMBRES_SIMPLES[millier])
-    if millier:
-        mots.append("mille")
+    mots = _milliers(millier)
     if reste:
         mots.append(_moins_de_mille(reste))
     return " ".join(mots)
