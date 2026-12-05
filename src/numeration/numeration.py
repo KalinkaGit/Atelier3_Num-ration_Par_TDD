@@ -54,31 +54,35 @@ def _moins_de_cent(nombre: int) -> str:
     return _composer(*mots)
 
 
-def _centaines(centaine: int, pile: bool) -> list[str]:
-    """Mots de la centaine : « cent » ne prend un « s » que multiplié et pile."""
-    if centaine == 0:
+def _multiple(multiplicateur: int, mot: str) -> list[str]:
+    """Mots de ``multiplicateur`` × ``mot`` (cent, mille).
+
+    Le multiplicateur « un » ne s'écrit pas (« cent », « mille ») ; les autres
+    sont épelés avec les règles des nombres de 1 à 999.
+    """
+    if multiplicateur == 0:
         return []
-    if centaine == 1:
-        return ["cent"]
-    return [NOMBRES_SIMPLES[centaine], "cents" if pile else "cent"]
+    if multiplicateur == 1:
+        return [mot]
+    return [_moins_de_mille(multiplicateur, final=False), mot]
 
 
-def _moins_de_mille(nombre: int, accord: bool = True) -> str:
-    """Épelle un nombre de 1 à 999 : la centaine puis le reste, séparés d'espaces."""
+def _centaines(centaine: int, final: bool) -> list[str]:
+    """« cent » ne prend un « s » que multiplié et en fin de nombre."""
+    return _multiple(centaine, "cents" if centaine > 1 and final else "cent")
+
+
+def _moins_de_mille(nombre: int, final: bool = True) -> str:
+    """Épelle un nombre de 1 à 999.
+
+    ``final`` indique si ce nombre termine l'écriture : il est faux pour un
+    multiplicateur de « mille », devant lequel « cent » reste invariable.
+    """
     centaine, reste = divmod(nombre, 100)
-    mots = _centaines(centaine, pile=accord and not reste)
+    mots = _centaines(centaine, final=final and not reste)
     if reste:
         mots.append(_moins_de_cent(reste))
     return " ".join(mots)
-
-
-def _milliers(millier: int) -> list[str]:
-    """Mots du millier : « mille » est invariable et « un mille » ne se dit pas."""
-    if millier == 0:
-        return []
-    if millier == 1:
-        return ["mille"]
-    return [_moins_de_mille(millier, accord=False), "mille"]
 
 
 def epeler(nombre: int) -> str:
@@ -86,7 +90,7 @@ def epeler(nombre: int) -> str:
     if nombre == 0:
         return NOMBRES_SIMPLES[0]
     millier, reste = divmod(nombre, 1000)
-    mots = _milliers(millier)
+    mots = _multiple(millier, "mille")  # « mille » est invariable
     if reste:
         mots.append(_moins_de_mille(reste))
     return " ".join(mots)
