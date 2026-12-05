@@ -63,10 +63,10 @@ def _centaines(centaine: int, pile: bool) -> list[str]:
     return [NOMBRES_SIMPLES[centaine], "cents" if pile else "cent"]
 
 
-def _moins_de_mille(nombre: int) -> str:
+def _moins_de_mille(nombre: int, accord: bool = True) -> str:
     """Épelle un nombre de 1 à 999 : la centaine puis le reste, séparés d'espaces."""
     centaine, reste = divmod(nombre, 100)
-    mots = _centaines(centaine, pile=not reste)
+    mots = _centaines(centaine, pile=accord and not reste)
     if reste:
         mots.append(_moins_de_cent(reste))
     return " ".join(mots)
@@ -78,7 +78,7 @@ def _milliers(millier: int) -> list[str]:
         return []
     if millier == 1:
         return ["mille"]
-    return [NOMBRES_SIMPLES[millier], "mille"]
+    return [_moins_de_mille(millier, accord=False), "mille"]
 
 
 def epeler(nombre: int) -> str:
