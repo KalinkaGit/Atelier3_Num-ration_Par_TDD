@@ -105,6 +105,18 @@ MILLIERS = [
     (5300, "cinq mille trois cents"),
     (7071, "sept mille septante-et-un"),
     (9999, "neuf mille neuf cent nonante-neuf"),
+    # dizaines et centaines de milliers
+    (10_000, "dix mille"),
+    (17_000, "dix-sept mille"),
+    (21_000, "vingt-et-un mille"),
+    (99_999, "nonante-neuf mille neuf cent nonante-neuf"),
+    (100_000, "cent mille"),
+    (101_000, "cent un mille"),
+    # "cent" reste invariable devant "mille"
+    (200_000, "deux cent mille"),
+    (300_100, "trois cent mille cent"),
+    (400_200, "quatre cent mille deux cents"),
+    (999_999, "neuf cent nonante-neuf mille neuf cent nonante-neuf"),
 ]
 
 
