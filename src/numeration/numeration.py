@@ -77,7 +77,11 @@ def epeler(nombre: int) -> str:
     if nombre == 0:
         return NOMBRES_SIMPLES[0]
     millier, reste = divmod(nombre, 1000)
-    mots = ["mille"] if millier else []
+    mots = []
+    if millier > 1:
+        mots.append(NOMBRES_SIMPLES[millier])
+    if millier:
+        mots.append("mille")
     if reste:
         mots.append(_moins_de_mille(reste))
     return " ".join(mots)
