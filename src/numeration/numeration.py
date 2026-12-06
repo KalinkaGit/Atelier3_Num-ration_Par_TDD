@@ -50,16 +50,13 @@ def _moins_de_cent(nombre: int, septante: bool = True) -> str:
         return NOMBRES_SIMPLES[nombre]
     dizaine, unite = divmod(nombre, 10)
     if dizaine == 7 and not septante:
-        mots = ["soixante"]
-        if unite == 1:
-            mots.append("et")
-        mots.append(_moins_de_cent(10 + unite))
-        return _composer(*mots)
+        # Compte en base vingt : 7x = soixante + 1x (soixante-douze).
+        dizaine, unite = dizaine - 1, unite + 10
     mots = [DIZAINES[dizaine]]
-    if unite == 1:
+    if unite in (1, 11):
         mots.append("et")
     if unite:
-        mots.append(NOMBRES_SIMPLES[unite])
+        mots.append(_moins_de_cent(unite))
     return _composer(*mots)
 
 
