@@ -2,7 +2,7 @@
 
 import pytest
 
-from numeration import epeler
+from numeration import Variante, epeler
 
 # Étape 1 - Dizaines (formulation suisse : septante, huitante, nonante)
 DIZAINES = [
@@ -146,7 +146,7 @@ SOIXANTE_DIX = [
 
 @pytest.mark.parametrize(("nombre", "attendu"), SOIXANTE_DIX)
 def test_epeler_soixante_dix_au_lieu_de_septante(nombre, attendu):
-    assert epeler(nombre, septante=False) == attendu
+    assert epeler(nombre, Variante(septante=False)) == attendu
 
 
 QUATRE_VINGT = [
@@ -165,4 +165,4 @@ QUATRE_VINGT = [
 
 @pytest.mark.parametrize(("nombre", "attendu"), QUATRE_VINGT)
 def test_epeler_quatre_vingt_au_lieu_de_huitante(nombre, attendu):
-    assert epeler(nombre, huitante=False) == attendu
+    assert epeler(nombre, Variante(huitante=False)) == attendu
