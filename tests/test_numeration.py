@@ -129,3 +129,21 @@ def test_epeler_les_milliers(nombre, attendu):
 def test_epeler_hors_bornes_leve_une_erreur(nombre):
     with pytest.raises(ValueError, match="0 et 999 999"):
         epeler(nombre)
+
+
+# Étape 4 - Options multi-francophones
+SOIXANTE_DIX = [
+    (70, "soixante-dix"),
+    (71, "soixante-et-onze"),
+    (72, "soixante-douze"),
+    (76, "soixante-seize"),
+    (77, "soixante-dix-sept"),
+    (79, "soixante-dix-neuf"),
+    (170, "cent soixante-dix"),
+    (71_000, "soixante-et-onze mille"),
+]
+
+
+@pytest.mark.parametrize(("nombre", "attendu"), SOIXANTE_DIX)
+def test_epeler_soixante_dix_au_lieu_de_septante(nombre, attendu):
+    assert epeler(nombre, septante=False) == attendu
