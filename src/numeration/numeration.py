@@ -44,11 +44,17 @@ def _composer(*mots: str) -> str:
     return "-".join(mots)
 
 
-def _moins_de_cent(nombre: int, septante: bool = True) -> str:
+def _moins_de_cent(
+    nombre: int, septante: bool = True, huitante: bool = True, final: bool = True
+) -> str:
     """Épelle un nombre de 1 à 99."""
     if nombre < len(NOMBRES_SIMPLES):
         return NOMBRES_SIMPLES[nombre]
     dizaine, unite = divmod(nombre, 10)
+    if dizaine == 8 and not huitante:
+        if unite == 0:
+            return "quatre-vingts" if final else "quatre-vingt"
+        return _composer("quatre-vingt", _moins_de_cent(unite))
     if dizaine == 7 and not septante:
         # Compte en base vingt : 7x = soixante + 1x (soixante-douze).
         dizaine, unite = dizaine - 1, unite + 10
@@ -60,7 +66,9 @@ def _moins_de_cent(nombre: int, septante: bool = True) -> str:
     return _composer(*mots)
 
 
-def _multiple(multiplicateur: int, mot: str, septante: bool = True) -> list[str]:
+def _multiple(
+    multiplicateur: int, mot: str, septante: bool = True, huitante: bool = True
+) -> list[str]:
     """Mots de ``multiplicateur`` × ``mot`` (cent, mille).
 
     Le multiplicateur « un » ne s'écrit pas (« cent », « mille ») ; les autres
@@ -70,7 +78,12 @@ def _multiple(multiplicateur: int, mot: str, septante: bool = True) -> list[str]
         return []
     if multiplicateur == 1:
         return [mot]
-    return [_moins_de_mille(multiplicateur, final=False, septante=septante), mot]
+    return [
+        _moins_de_mille(
+            multiplicateur, final=False, septante=septante, huitante=huitante
+        ),
+        mot,
+    ]
 
 
 def _centaines(centaine: int, final: bool) -> list[str]:
@@ -78,7 +91,9 @@ def _centaines(centaine: int, final: bool) -> list[str]:
     return _multiple(centaine, "cents" if centaine > 1 and final else "cent")
 
 
-def _moins_de_mille(nombre: int, final: bool = True, septante: bool = True) -> str:
+def _moins_de_mille(
+    nombre: int, final: bool = True, septante: bool = True, huitante: bool = True
+) -> str:
     """Épelle un nombre de 1 à 999.
 
     ``final`` indique si ce nombre termine l'écriture : il est faux pour un
@@ -87,11 +102,11 @@ def _moins_de_mille(nombre: int, final: bool = True, septante: bool = True) -> s
     centaine, reste = divmod(nombre, 100)
     mots = _centaines(centaine, final=final and not reste)
     if reste:
-        mots.append(_moins_de_cent(reste, septante))
+        mots.append(_moins_de_cent(reste, septante, huitante, final))
     return " ".join(mots)
 
 
-def epeler(nombre: int, septante: bool = True) -> str:
+def epeler(nombre: int, septante: bool = True, huitante: bool = True) -> str:
     """Retourne l'écriture en toutes lettres de ``nombre`` (0 à ``MAXIMUM``).
 
     Lève ``ValueError`` si ``nombre`` est hors de ces bornes.
@@ -103,7 +118,7 @@ def epeler(nombre: int, septante: bool = True) -> str:
     if nombre == 0:
         return NOMBRES_SIMPLES[0]
     millier, reste = divmod(nombre, 1000)
-    mots = _multiple(millier, "mille", septante)  # « mille » est invariable
+    mots = _multiple(millier, "mille", septante, huitante)  # « mille » est invariable
     if reste:
-        mots.append(_moins_de_mille(reste, septante=septante))
+        mots.append(_moins_de_mille(reste, septante=septante, huitante=huitante))
     return " ".join(mots)
