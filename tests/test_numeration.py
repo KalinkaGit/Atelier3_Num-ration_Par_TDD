@@ -2,7 +2,7 @@
 
 import pytest
 
-from numeration import Variante, epeler
+from numeration import BELGIQUE, FRANCE, SUISSE, Variante, epeler
 
 # Étape 1 - Dizaines (formulation suisse : septante, huitante, nonante)
 DIZAINES = [
@@ -183,3 +183,22 @@ QUATRE_VINGT_DIX = [
 @pytest.mark.parametrize(("nombre", "attendu"), QUATRE_VINGT_DIX)
 def test_epeler_quatre_vingt_dix_au_lieu_de_nonante(nombre, attendu):
     assert epeler(nombre, Variante(nonante=False)) == attendu
+
+
+@pytest.mark.parametrize(
+    ("variante", "nombre", "attendu"),
+    [
+        (FRANCE, 71_080, "soixante-et-onze mille quatre-vingts"),
+        (
+            FRANCE,
+            999_999,
+            "neuf cent quatre-vingt-dix-neuf mille neuf cent quatre-vingt-dix-neuf",
+        ),
+        (BELGIQUE, 70, "septante"),
+        (BELGIQUE, 80, "quatre-vingts"),
+        (BELGIQUE, 91, "nonante-et-un"),
+        (SUISSE, 81, "huitante-et-un"),
+    ],
+)
+def test_epeler_avec_les_variantes_predefinies(variante, nombre, attendu):
+    assert epeler(nombre, variante) == attendu
