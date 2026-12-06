@@ -21,6 +21,9 @@ NOMBRES_SIMPLES = (
     "seize",
 )
 
+# Plus grand nombre épelable : au-delà, il faudrait gérer « million ».
+MAXIMUM = 999_999
+
 # Mots des dizaines, indexés par le chiffre des dizaines.
 DIZAINES = (
     "",
@@ -86,9 +89,14 @@ def _moins_de_mille(nombre: int, final: bool = True) -> str:
 
 
 def epeler(nombre: int) -> str:
-    """Retourne l'écriture en toutes lettres de ``nombre``."""
-    if nombre < 0 or nombre > 999_999:
-        raise ValueError(f"{nombre} doit être compris entre 0 et 999 999")
+    """Retourne l'écriture en toutes lettres de ``nombre`` (0 à ``MAXIMUM``).
+
+    Lève ``ValueError`` si ``nombre`` est hors de ces bornes.
+    """
+    if not 0 <= nombre <= MAXIMUM:
+        raise ValueError(
+            f"{nombre} doit être compris entre 0 et {MAXIMUM:_}".replace("_", " ")
+        )
     if nombre == 0:
         return NOMBRES_SIMPLES[0]
     millier, reste = divmod(nombre, 1000)
