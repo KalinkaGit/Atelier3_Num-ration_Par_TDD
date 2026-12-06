@@ -147,3 +147,22 @@ SOIXANTE_DIX = [
 @pytest.mark.parametrize(("nombre", "attendu"), SOIXANTE_DIX)
 def test_epeler_soixante_dix_au_lieu_de_septante(nombre, attendu):
     assert epeler(nombre, septante=False) == attendu
+
+
+QUATRE_VINGT = [
+    (80, "quatre-vingts"),
+    (81, "quatre-vingt-un"),
+    (85, "quatre-vingt-cinq"),
+    (89, "quatre-vingt-neuf"),
+    (180, "cent quatre-vingts"),
+    (280, "deux cent quatre-vingts"),
+    # "vingt" reste invariable devant "mille"
+    (80_000, "quatre-vingt mille"),
+    (81_000, "quatre-vingt-un mille"),
+    (80_080, "quatre-vingt mille quatre-vingts"),
+]
+
+
+@pytest.mark.parametrize(("nombre", "attendu"), QUATRE_VINGT)
+def test_epeler_quatre_vingt_au_lieu_de_huitante(nombre, attendu):
+    assert epeler(nombre, huitante=False) == attendu
