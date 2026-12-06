@@ -41,6 +41,14 @@ DIZAINES = (
 )
 
 
+QUATRE_VINGT = "quatre-vingt"
+
+# Écriture en base vingt des dizaines 70, 80 et 90, utilisée quand la variante
+# n'emploie pas septante / huitante / nonante : (mot, unités reportées).
+# Ex. : 72 = soixante + 12, 97 = quatre-vingt + 17.
+BASE_VINGT = {7: ("soixante", 10), 8: (QUATRE_VINGT, 0), 9: (QUATRE_VINGT, 10)}
+
+
 @dataclass(frozen=True)
 class Variante:
     """Choix régionaux d'écriture des dizaines (par défaut : formulation suisse)."""
@@ -48,6 +56,11 @@ class Variante:
     septante: bool = True
     huitante: bool = True
     nonante: bool = True
+
+    def en_base_vingt(self, dizaine: int) -> bool:
+        """Indique si ``dizaine`` s'écrit en base vingt dans cette variante."""
+        mot_propre = {7: self.septante, 8: self.huitante, 9: self.nonante}
+        return not mot_propre.get(dizaine, True)
 
 
 def _composer(*mots: str) -> str:
@@ -60,18 +73,16 @@ def _moins_de_cent(nombre: int, variante: Variante, final: bool) -> str:
     if nombre < len(NOMBRES_SIMPLES):
         return NOMBRES_SIMPLES[nombre]
     dizaine, unite = divmod(nombre, 10)
-    if dizaine == 9 and not variante.nonante:
-        return _composer("quatre-vingt", _moins_de_cent(10 + unite, variante, final))
-    if dizaine == 8 and not variante.huitante:
-        if unite == 0:
-            return "quatre-vingts" if final else "quatre-vingt"
-        return _composer("quatre-vingt", _moins_de_cent(unite, variante, final))
-    if dizaine == 7 and not variante.septante:
-        # Compte en base vingt : 7x = soixante + 1x (soixante-douze).
-        dizaine, unite = dizaine - 1, unite + 10
-    mots = [DIZAINES[dizaine]]
-    if unite in (1, 11):
-        mots.append("et")
+    if variante.en_base_vingt(dizaine):
+        mot, report = BASE_VINGT[dizaine]
+        unite += report
+    else:
+        mot = DIZAINES[dizaine]
+    if mot == QUATRE_VINGT:
+        # Jamais de « et » ; « vingt » s'accorde comme « cent » (multiplié, final).
+        mots = [mot + "s" if final and not unite else mot]
+    else:
+        mots = [mot, "et"] if unite in (1, 11) else [mot]
     if unite:
         mots.append(_moins_de_cent(unite, variante, final))
     return _composer(*mots)
