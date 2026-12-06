@@ -123,3 +123,9 @@ MILLIERS = [
 @pytest.mark.parametrize(("nombre", "attendu"), MILLIERS)
 def test_epeler_les_milliers(nombre, attendu):
     assert epeler(nombre) == attendu
+
+
+@pytest.mark.parametrize("nombre", [-1, 1_000_000])
+def test_epeler_hors_bornes_leve_une_erreur(nombre):
+    with pytest.raises(ValueError, match="0 et 999 999"):
+        epeler(nombre)
