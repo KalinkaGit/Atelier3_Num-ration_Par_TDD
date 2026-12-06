@@ -63,9 +63,10 @@ class Variante:
         return not mot_propre.get(dizaine, True)
 
 
+# Variantes prédéfinies
+SUISSE = Variante()  # septante, huitante, nonante
+BELGIQUE = Variante(huitante=False)  # septante, quatre-vingts, nonante
 FRANCE = Variante(septante=False, huitante=False, nonante=False)
-BELGIQUE = Variante(huitante=False)
-SUISSE = Variante()
 
 
 def _composer(*mots: str) -> str:
@@ -126,9 +127,11 @@ def _moins_de_mille(nombre: int, variante: Variante, final: bool = True) -> str:
     return " ".join(mots)
 
 
-def epeler(nombre: int, variante: Variante = Variante()) -> str:  # noqa: B008
+def epeler(nombre: int, variante: Variante = SUISSE) -> str:
     """Retourne l'écriture en toutes lettres de ``nombre`` (0 à ``MAXIMUM``).
 
+    ``variante`` choisit l'écriture régionale des dizaines 70, 80 et 90
+    (``SUISSE`` par défaut, ``BELGIQUE``, ``FRANCE`` ou toute ``Variante``).
     Lève ``ValueError`` si ``nombre`` est hors de ces bornes.
     """
     if not 0 <= nombre <= MAXIMUM:
