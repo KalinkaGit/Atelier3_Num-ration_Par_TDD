@@ -47,6 +47,7 @@ class Variante:
 
     septante: bool = True
     huitante: bool = True
+    nonante: bool = True
 
 
 def _composer(*mots: str) -> str:
@@ -59,6 +60,8 @@ def _moins_de_cent(nombre: int, variante: Variante, final: bool) -> str:
     if nombre < len(NOMBRES_SIMPLES):
         return NOMBRES_SIMPLES[nombre]
     dizaine, unite = divmod(nombre, 10)
+    if dizaine == 9 and not variante.nonante:
+        return _composer("quatre-vingt", _moins_de_cent(10 + unite, variante, final))
     if dizaine == 8 and not variante.huitante:
         if unite == 0:
             return "quatre-vingts" if final else "quatre-vingt"
