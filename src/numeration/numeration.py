@@ -63,6 +63,11 @@ class Variante:
         return not mot_propre.get(dizaine, True)
 
 
+FRANCE = Variante(septante=False, huitante=False, nonante=False)
+BELGIQUE = Variante(huitante=False)
+SUISSE = Variante()
+
+
 def _composer(*mots: str) -> str:
     """Relie les mots d'un nombre composé par des traits d'union."""
     return "-".join(mots)
