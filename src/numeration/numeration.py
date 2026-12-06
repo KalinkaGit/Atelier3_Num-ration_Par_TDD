@@ -87,6 +87,8 @@ def _moins_de_mille(nombre: int, final: bool = True) -> str:
 
 def epeler(nombre: int) -> str:
     """Retourne l'écriture en toutes lettres de ``nombre``."""
+    if nombre < 0 or nombre > 999_999:
+        raise ValueError(f"{nombre} doit être compris entre 0 et 999 999")
     if nombre == 0:
         return NOMBRES_SIMPLES[0]
     millier, reste = divmod(nombre, 1000)
